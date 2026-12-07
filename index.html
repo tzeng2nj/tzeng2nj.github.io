@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>曾涛 · 个人学术主页</title>
+<style>
+  :root{
+    --primary:#1e3a5f;
+    --primary-2:#2a6f97;
+    --accent:#3a8fb7;
+    --bg:#f4f6f9;
+    --card:#ffffff;
+    --text:#1f2933;
+    --muted:#6b7280;
+    --border:#e6e9ee;
+    --tag-bg:#eaf2f7;
+    --tag-text:#2a6f97;
+    --gold:#b08d57;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:Georgia,"Times New Roman","Songti SC","SimSun",serif}
+
+  /* 顶部导航 */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .inner{
+    max-width:960px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;gap:18px;
+  }
+  nav .brand{font-weight:700;color:var(--primary);letter-spacing:.5px;font-size:15px}
+  nav .links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  nav a{
+    text-decoration:none;color:var(--muted);font-size:13.5px;
+    padding:6px 12px;border-radius:6px;transition:.2s;
+  }
+  nav a:hover{color:var(--primary);background:var(--tag-bg)}
+
+  /* Hero */
+  header.hero{
+    background:
+      radial-gradient(1200px 400px at 80% -10%, rgba(58,143,183,.18), transparent 60%),
+      linear-gradient(135deg,#1e3a5f 0%, #244a73 55%, #2a6f97 100%);
+    color:#fff;
+    padding:72px 24px 64px;
+  }
+  .hero-inner{max-width:960px;margin:0 auto}
+  .hero .greet{font-size:13px;letter-spacing:3px;text-transform:uppercase;opacity:.75;margin-bottom:14px}
+  .hero h1{font-size:44px;font-weight:700;letter-spacing:1px;line-height:1.2}
+  .hero .affil{font-size:17px;opacity:.9;margin-top:12px}
+  .hero .affil .sep{opacity:.5;margin:0 8px}
+  .hero .mail{
+    display:inline-block;margin-top:18px;font-size:14px;
+    color:#fff;border:1px solid rgba(255,255,255,.4);
+    padding:7px 16px;border-radius:30px;text-decoration:none;transition:.2s;
+  }
+  .hero .mail:hover{background:rgba(255,255,255,.12)}
+  .hero .tags{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+  .hero .tags span{
+    font-size:12.5px;padding:5px 13px;border-radius:20px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  }
+
+  /* 统计条 */
+  .stats{
+    max-width:960px;margin:-34px auto 0;padding:0 24px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  }
+  .stat{
+    background:var(--card);border:1px solid var(--border);border-radius:12px;
+    padding:18px 10px;text-align:center;box-shadow:0 6px 18px rgba(30,58,95,.06);
+  }
+  .stat .num{font-size:26px;font-weight:700;color:var(--primary);line-height:1.1}
+  .stat .lbl{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+  /* 通用 section */
+  main{max-width:960px;margin:0 auto;padding:48px 24px 24px}
+  section{margin-bottom:46px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+  .sec-head h2{font-size:22px;color:var(--primary);font-weight:700}
+  .sec-head .en{font-size:12.5px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+  .sec-head .line{flex:1;height:1px;background:var(--border)}
+
+  /* 关于 */
+  .about p{color:#374151;font-size:15px}
+  .about .placeholder{color:var(--muted);font-style:italic}
+
+  /* 研究方向 */
+  .research-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .research-grid .item{
+    background:var(--card);border:1px solid var(--border);border-radius:10px;
+    padding:14px 16px;display:flex;align-items:center;gap:10px;
+  }
+  .research-grid .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+  .research-grid .item span{font-size:14px;color:#374151}
+
+  /* 论文 */
+  .year-group{margin-bottom:26px}
+  .year-label{
+    font-size:13px;font-weight:700;color:var(--primary-2);
+    letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:8px;
+  }
+  .year-label::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+  .pub{
+    background:var(--card);border:1px solid var(--border);border-radius:10px;
+    padding:16px 18px;margin-bottom:10px;transition:.2s;
+  }
+  .pub:hover{border-color:#cdd9e3;box-shadow:0 4px 14px rgba(30,58,95,.05)}
+  .pub .title{font-size:15.5px;font-weight:600;color:#111827;line-height:1.5}
+  .pub .meta{font-size:13px;color:var(--muted);margin-top:6px}
+  .pub .meta .journal{color:var(--primary-2);font-weight:600}
+  .role{
+    display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;
+    border-radius:5px;margin-right:8px;vertical-align:middle;
+  }
+  .role.first{background:#e8f3ec;color:#2f7a4d}
+  .role.co{background:#fdf3e3;color:#b07d2b}
+  .role.third{background:#eef1f4;color:#5b6675}
+
+  /* 专利 */
+  .patent-group{margin-bottom:22px}
+  .patent-group .gtitle{
+    font-size:13px;font-weight:700;color:var(--primary-2);
+    letter-spacing:.5px;margin-bottom:10px;display:flex;align-items:center;gap:8px;
+  }
+  .patent-group .gtitle .badge{
+    font-size:11px;font-weight:600;padding:2px 9px;border-radius:5px;
+  }
+  .badge.granted{background:#e8f3ec;color:#2f7a4d}
+  .badge.pending{background:#fdf3e3;color:#b07d2b}
+  .patent{
+    background:var(--card);border:1px solid var(--border);border-radius:10px;
+    padding:14px 18px;margin-bottom:8px;
+  }
+  .patent .name{font-size:14.5px;font-weight:600;color:#111827}
+  .patent .no{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .patent .inventor{font-size:12px;color:var(--primary-2);font-weight:600;margin-top:4px}
+
+  /* 页脚 */
+  footer{
+    border-top:1px solid var(--border);background:#fff;
+    padding:26px 24px;text-align:center;color:var(--muted);font-size:13px;
+  }
+  footer a{color:var(--primary-2);text-decoration:none}
+
+  @media(max-width:640px){
+    .hero h1{font-size:32px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    nav .links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <div class="brand serif">曾涛</div>
+    <div class="links">
+      <a href="#about">关于</a>
+      <a href="#research">研究方向</a>
+      <a href="#publications">发表论文</a>
+      <a href="#patents">发明专利</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="greet">Personal Academic Homepage</div>
+    <h1 class="serif">曾涛</h1>
+    <div class="affil">
+      <span>南京工业职业技术大学 · 计算机与软件学院/人工智能学院</span>
+      <span class="sep">|</span>
+      <span>专任教师</span>
+    </div>
+    <a class="mail" href="mailto:tzengnj@niit.edu.cn">tzengnj@niit.edu.cn</a>
+    <div class="tags">
+      <span>计算机视觉</span>
+      <span>图像处理</span>
+      <span>目标检测</span>
+      <span>语义分割</span>
+      <span>大模型与智能体</span>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="num">5</div><div class="lbl">发表论文</div></div>
+  <div class="stat"><div class="num">2</div><div class="lbl">第一作者</div></div>
+  <div class="stat"><div class="num">5</div><div class="lbl">发明专利</div></div>
+</div>
+
+<main>
+
+  <section id="about">
+    <div class="sec-head"><h2>关于</h2><span class="en">About</span><span class="line"></span></div>
+    <div class="about">
+      <p>曾涛，南京工业职业技术大学，计算机与软件学院/人工智能学院专任教师，主要从事计算机视觉与图像处理、大模型与智能体方向的教学与科研工作。研究聚焦目标检测、语义分割、伪装目标检测及噪声标签学习等课题，目前从事大模型与智能体方向的研究与工业应用，已在 <em>IET Image Processing</em>、<em>Remote Sensing</em>、<em>Neurocomputing</em>、<em>Knowledge-Based Systems</em> 等期刊发表论文，并持有若干国家发明专利。</p>
+      <p class="placeholder" style="margin-top:10px">（此处可补充个人简介：教育背景、讲授课程、指导学生等，替换为你的真实信息。）</p>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="sec-head"><h2>研究方向</h2><span class="en">Research</span><span class="line"></span></div>
+    <div class="research-grid">
+      <div class="item"><span class="dot"></span><span>目标检测</span></div>
+      <div class="item"><span class="dot"></span><span>语义分割</span></div>
+      <div class="item"><span class="dot"></span><span>大模型与智能体</span></div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="sec-head"><h2>发表论文</h2><span class="en">Publications</span><span class="line"></span></div>
+
+    <div class="year-group">
+      <div class="year-label">2025</div>
+
+      <div class="pub">
+        <div class="title"><span class="role co">共同一作</span>A Frequency Attention-Enhanced Network for Semantic Segmentation of High-Resolution Remote Sensing Images</div>
+        <div class="meta"><span class="journal">REMOTE SENSING</span>, 2025, 17(3): Article No. 402.</div>
+      </div>
+
+      <div class="pub">
+        <div class="title"><span class="role third">第三作者</span>Detail retention and enhancement for camouflaged object Detection</div>
+        <div class="meta"><span class="journal">Neurocomputing</span>, 2025, 648: Article No. 130479.</div>
+      </div>
+    </div>
+
+    <div class="year-group">
+      <div class="year-label">2024</div>
+
+      <div class="pub">
+        <div class="title"><span class="role third">第三作者</span>SigCo: Eliminate the inter-class competition via sigmoid for learning with noisy labels</div>
+        <div class="meta"><span class="journal">Knowledge-Based Systems</span>, 2024, 294: Article No. 111651.</div>
+      </div>
+
+      <div class="pub">
+        <div class="title"><span class="role third">第三作者</span>MSFA: Multi-stage feature aggregation network for multi-label image recognition</div>
+        <div class="meta"><span class="journal">IET Image Processing</span>, 2024, 18(7): 1862-1877.</div>
+      </div>
+    </div>
+
+    <div class="year-group">
+      <div class="year-label">2022</div>
+
+      <div class="pub">
+        <div class="title"><span class="role first">第一作者</span>Feature difference for Single-shot object detection</div>
+        <div class="meta"><span class="journal">IET Image Processing</span>, 2022, 16(14): 3876-3892.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="patents">
+    <div class="sec-head"><h2>发明专利</h2><span class="en">Patents</span><span class="line"></span></div>
+
+    <div class="patent-group">
+
+      <div class="patent">
+        <div class="name">一种迭代聚类的网络流量异常检测方法 <span class="badge granted">授权</span></div>
+        <div class="no">ZL202110362634.1 · 授权时间：2022.06</div>
+        <div class="inventor">第一发明人</div>
+      </div>
+
+      <div class="patent">
+        <div class="name">一种面向系统集成的跨域单点登录方法</div>
+        <div class="no">ZL201710038363.8 · 授权时间：2020.03</div>
+        <div class="inventor">第二发明人</div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div>© 2026 曾涛 · 由 GitHub Pages 托管</div>
+  <div style="margin-top:6px">本页面基于个人学术成果整理，论文与专利信息以正式出版物与专利公告为准。</div>
+</footer>
+
+</body>
+</html>
